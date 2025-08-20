@@ -1,42 +1,65 @@
-# bondy-desafio-fullstack
+# Bondy - Desafio Fullstack
 
-## Estrutura do repositório:
-Este projeto é um monorepo construído com Lerna (para saber mais => https://lerna.js.org/)
+Este projeto foi desenvolvido como desafio técnico, com **backend em Node.js + GraphQL** e **frontend em React (Vite)**.
 
-- `backend` (API Graphql para realizar desafio de backend)
-- `frontend` (Repo para criação do frontend do desafio)
+## 🚀 Tecnologias
+- Backend: Node.js 20, Serverless, Apollo Server, GraphQL, MongoDB Atlas, Mongoose
+- Frontend: React + Vite + TypeScript + React Router DOM
 
-```
+---
+
+## 📦 Estrutura
 packages/
-    backend/
-        src/
-            ...
-        package.json
-        serverless.yml
-    frontend/
-        package.json
+backend/ -> API GraphQL
+frontend/ -> Interface React
 
-package.json
-```
-Para executar os scripts presentes nos arquivos package.json:
+yaml
+Copiar
 
-- `yarn lerna run` + comando (ex: `yarn lerna run test:coverage`)
-- Em um projeto específico `yarn lerna run start --scope=backend`, o scope é o name que está no package.json
-- Também é possível executar os comandos normalmente entrando na pasta especifica do projeto.
+---
 
-## O que deve ser feito
+## ⚙️ Como rodar
 
-### Backend:
-Utilizar a estrutura existente para criar uma mutation para realização de um login, a mesma deve receber email e senha e fazer verificação no banco se as informações estão corretas:
-- O projeto está configurado com Node 18, dar yarn na raiz para baixar dependências.
-- O projeto já está configurado apontado para o banco MongoDB de testes;
-- As configurações do banco estão no arquivo src/memoryDB/connection.ts
-- Já existe um usuário cadastrado com o email desafio@bondy.com.br e senha 123456, que está salva encriptado utilizando a lib bcrypt;
-- Essa mutation de login deve retornar todas as informações salvas na model User;
-- Ao rodar o projeto com `yarn start` será apresentado no console a url para o Playground para testes de graphql;
+### Requisitos
+- Node.js **20+** (usei nvm)
+- Yarn
 
-### Frontend:
-Criar um projeto frontend dentro da pasta packages/frontend:
-- O projeto deve se conectar com o backend e realizar as consultas via graphql;
-- Deve conter uma pagina de login, com campo de e-mail e senha;
-- Ao passar os dados corretamente o usuário deve ser direciona a uma pagina de boas-vindas;
+### Backend
+```bash
+cd packages/backend
+yarn
+yarn start
+A API sobe em: http://localhost:3000/local/desafio
+
+Testar login no GraphQL
+graphql
+Copiar
+mutation Login($email: String!, $password: String!) {
+  login(email: $email, password: $password) {
+    _id
+    name
+    email
+    company
+  }
+}
+
+Variables:
+
+json
+Copiar
+{
+  "email": "desafio@bondy.com.br",
+  "password": "123456"
+}
+Frontend
+bash
+Copiar
+cd packages/frontend
+yarn
+yarn dev
+Abrir: http://localhost:5173
+
+Fluxo
+Página de Login
+
+Ao logar com sucesso → redireciona para página Bem-vindo, exibindo dados do usuário.
